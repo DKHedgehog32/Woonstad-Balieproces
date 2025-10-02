@@ -1,0 +1,214 @@
+<template>
+    <!--
+    /**
+     * @description     Woonstad Rotterdam Search Results Component
+     *                  Displays search results for open and recently closed cases
+     * 
+     * @author          Dennis van Musschenbroek
+     * @created         2025-01-27
+     * @modified        2025-01-27
+     * 
+     * @changelog       
+     * 2025-01-27       Dennis van Musschenbroek    Initial creation
+     *                                              - Display account cases
+     *                                              - Show open and recently closed cases
+     *                                              - Multi-language support
+     *                                              - Click to select case functionality
+     */
+    -->
+    <div class="woonstad-results-container">
+        <!-- Header with Logo and Language Display -->
+        <div class="header-bar">
+            <!-- Logo Container - Left Aligned -->
+            <div class="logo-wrapper">
+                <img src={logoUrl} 
+                     alt="Woonstad Rotterdam Logo" 
+                     class="woonstad-logo" />
+            </div>
+            
+            <!-- Language Display - Right Aligned -->
+            <div class="language-display">
+                <button class="language-button" 
+                        onclick={toggleLanguageMenu}
+                        aria-label="Select language">
+                    <span>{currentLanguageLabel}</span>
+                    <lightning-icon icon-name={languageIconName} 
+                                   alternative-text="Language menu"
+                                   size="x-small"
+                                   class="language-icon">
+                    </lightning-icon>
+                </button>
+                
+                <!-- Language Dropdown Menu -->
+                <template if:true={isLanguageMenuOpen}>
+                    <div class="language-menu" role="menu">
+                        <button class="language-option" 
+                                data-lang="nl"
+                                onclick={selectLanguage}
+                                role="menuitem">
+                            Nederlands
+                        </button>
+                        <button class="language-option" 
+                                data-lang="en"
+                                onclick={selectLanguage}
+                                role="menuitem">
+                            English
+                        </button>
+                        <button class="language-option" 
+                                data-lang="de"
+                                onclick={selectLanguage}
+                                role="menuitem">
+                            Deutsch
+                        </button>
+                        <button class="language-option" 
+                                data-lang="tr"
+                                onclick={selectLanguage}
+                                role="menuitem">
+                            Türkçe
+                        </button>
+                        <button class="language-option" 
+                                data-lang="ar"
+                                onclick={selectLanguage}
+                                role="menuitem">
+                            العربية
+                        </button>
+                        <button class="language-option" 
+                                data-lang="es"
+                                onclick={selectLanguage}
+                                role="menuitem">
+                            Español
+                        </button>
+                        <button class="language-option" 
+                                data-lang="it"
+                                onclick={selectLanguage}
+                                role="menuitem">
+                            Italiano
+                        </button>
+                        <button class="language-option" 
+                                data-lang="pl"
+                                onclick={selectLanguage}
+                                role="menuitem">
+                            Polski
+                        </button>
+                        <button class="language-option" 
+                                data-lang="uk"
+                                onclick={selectLanguage}
+                                role="menuitem">
+                            Українська
+                        </button>
+                    </div>
+                </template>
+            </div>
+        </div>
+
+        <!-- Title -->
+        <div class="results-title-container">
+            <h1 class="results-title">{pageTitle}</h1>
+        </div>
+
+        <!-- Loading State -->
+        <template if:true={isLoading}>
+            <div class="loading-container">
+                <lightning-spinner 
+                    alternative-text="Loading" 
+                    size="large"
+                    variant="brand">
+                </lightning-spinner>
+                <p class="loading-text">{loadingText}</p>
+            </div>
+        </template>
+
+        <!-- Error State -->
+        <template if:true={hasError}>
+            <div class="error-container">
+                <lightning-icon 
+                    icon-name="utility:error" 
+                    alternative-text="Error"
+                    size="large"
+                    variant="error">
+                </lightning-icon>
+                <h2 class="error-title">{errorTitle}</h2>
+                <p class="error-message">{errorMessage}</p>
+                <button class="retry-button" onclick={handleRetry}>
+                    {retryText}
+                </button>
+            </div>
+        </template>
+
+        <!-- No Results State -->
+        <template if:true={noResults}>
+            <div class="no-results-container">
+                <lightning-icon 
+                    icon-name="utility:search" 
+                    alternative-text="No results"
+                    size="large"
+                    class="no-results-icon">
+                </lightning-icon>
+                <h2 class="no-results-title">{noResultsTitle}</h2>
+                <p class="no-results-message">{noResultsMessage}</p>
+                <button class="new-search-button" onclick={handleNewSearch}>
+                    {newSearchText}
+                </button>
+            </div>
+        </template>
+
+        <!-- Results Display -->
+        <template if:true={hasResults}>
+            <div class="results-info">
+                <p class="results-count">{resultsCountText}</p>
+            </div>
+            
+            <!-- Cases List -->
+            <div class="cases-list">
+                <template for:each={displayCases} for:item="caseItem">
+                    <button key={caseItem.caseId} 
+                            class={caseItem.cssClass}
+                            data-case-id={caseItem.caseId}
+                            onclick={handleCaseSelection}>
+                        <div class="case-header">
+                            <span class="case-number">{caseItem.caseNumber}</span>
+                            <template if:true={caseItem.isRecentlyClosed}>
+                                <span class="case-badge closed">{closedBadgeText}</span>
+                            </template>
+                            <template if:false={caseItem.isRecentlyClosed}>
+                                <span class="case-badge open">{openBadgeText}</span>
+                            </template>
+                        </div>
+                        <div class="case-subject">{caseItem.subject}</div>
+                        <div class="case-date">
+                            <lightning-icon 
+                                icon-name="utility:date_input" 
+                                size="x-small"
+                                class="date-icon">
+                            </lightning-icon>
+                            <span>{caseItem.formattedDate}</span>
+                        </div>
+                        <lightning-icon 
+                            icon-name="utility:chevronright" 
+                            size="small"
+                            class="case-arrow">
+                        </lightning-icon>
+                    </button>
+                </template>
+            </div>
+        </template>
+
+        <!-- Navigation Footer -->
+        <div class="navigation-footer">
+            <button class="back-button" onclick={handleBack}>
+                <lightning-icon icon-name="utility:back" 
+                               alternative-text="Back"
+                               size="x-small"
+                               class="back-icon">
+                </lightning-icon>
+                <span class="back-text">{backText}</span>
+            </button>
+            
+            <template if:true={hasResults}>
+                <button class="new-case-button" onclick={handleNewCase}>
+                    <span class="new-case-text">{newCaseText}</span>
+                </button>
+            </template>
+        </div>
+    </div>
+</template>

@@ -1,0 +1,382 @@
+<!--
+/**
+ * =============================================
+ * Woonstad Customer Data Form - LWC Template
+ * =============================================
+ * 
+ * Description:
+ * This template creates a customer data collection form that allows visitors
+ * to enter their personal information for account matching. The form includes
+ * fields for first name, birth date, postal code, and house number (updated
+ * from phone number for better account matching accuracy).
+ * 
+ * Features:
+ * - Multi-language support (9 languages)
+ * - Virtual keyboard for easy input
+ * - Gradient background design
+ * - Form validation
+ * - Responsive layout
+ * 
+ * Layout Structure:
+ * - Header: Logo and language selector
+ * - Form Title: Welcome message
+ * - Form Fields: Name, birthdate, postcode, house number
+ * - Virtual Keyboard: On-screen input assistance
+ * - Navigation: Back button and submit button
+ * 
+ * Styling:
+ * - Uses Woonstad design system classes
+ * - Blue gradient background
+ * - Professional form styling
+ * - Accessibility compliant
+ * 
+ * Created by: Dennis van Musschenbroek
+ * Start Date: 2025-01-27
+ * 
+ * Changelog:
+ * 2025-01-27 - Initial template creation with customer data form
+ * 2025-01-27 - Updated to use house number instead of phone number
+ *            - Enhanced form validation
+ *            - Improved accessibility
+ * =============================================
+ */
+-->
+
+<template>
+    <!-- Main Container with Gradient Background -->
+    <div class="woonstad woonstad-form-container">
+        
+        <!-- Header Bar with Logo and Language Selector -->
+        <header class="header-bar">
+            
+            <!-- Logo Section -->
+            <div class="logo-wrapper">
+                <img 
+                    src={logoUrl} 
+                    alt="Woonstad Rotterdam Logo" 
+                    class="woonstad-logo"
+                />
+            </div>
+            
+            <!-- Language Selector -->
+            <div class="language-display">
+                <button 
+                    class="language-button"
+                    onclick={toggleLanguageMenu}
+                    aria-label="Select Language"
+                    aria-expanded={isLanguageMenuOpen}
+                    aria-haspopup="true">
+                    {currentLanguageLabel}
+                    <lightning-icon 
+                        icon-name={languageIconName}
+                        size="x-small"
+                        class="language-icon">
+                    </lightning-icon>
+                </button>
+                
+                <!-- Language Dropdown Menu -->
+                <template if:true={isLanguageMenuOpen}>
+                    <div class="language-menu" role="menu">
+                        <template for:each={languageOptions} for:item="option">
+                            <button 
+                                key={option.value}
+                                class="language-option"
+                                data-lang={option.value}
+                                onclick={selectLanguage}
+                                role="menuitem">
+                                {option.label}
+                            </button>
+                        </template>
+                    </div>
+                </template>
+            </div>
+        </header>
+        
+        <!-- Form Title Section -->
+        <div class="form-title-container">
+            <h1 class="form-title">{formTitle}</h1>
+        </div>
+        
+        <!-- Form Fields Container -->
+        <div class="form-fields">
+            
+            <!-- First Name Field -->
+            <div class="form-field">
+                <label for="voornaam-input" class="field-label">
+                    {voornaamLabel} *
+                </label>
+                <input 
+                    id="voornaam-input"
+                    type="text"
+                    class="field-input"
+                    value={voornaam}
+                    data-field="voornaam"
+                    onfocus={handleInputFocus}
+                    onchange={handleInputChange}
+                    placeholder=""
+                    required
+                    aria-describedby="name-hint"
+                />
+                <div id="name-hint" class="field-hint">
+                    {nameHintText}
+                </div>
+            </div>
+            
+            <!-- Birth Date Field -->
+            <div class="form-field">
+                <label for="geboortedatum-input" class="field-label">
+                    {geboortedatumLabel} *
+                </label>
+                <input 
+                    id="geboortedatum-input"
+                    type="text"
+                    class="field-input"
+                    value={geboortedatum}
+                    data-field="geboortedatum"
+                    onfocus={handleInputFocus}
+                    onchange={handleInputChange}
+                    placeholder="dd-mm-yyyy"
+                    pattern="\d{2}-\d{2}-\d{4}"
+                    maxlength="10"
+                    required
+                    aria-describedby="birthdate-hint"
+                />
+                <div id="birthdate-hint" class="field-hint">
+                    Format: dd-mm-yyyy (bijvoorbeeld: 15-03-1990)
+                </div>
+            </div>
+            
+            <!-- Postal Code Field -->
+            <div class="form-field">
+                <label for="postcode-input" class="field-label">
+                    {postcodeLabel} *
+                </label>
+                <input 
+                    id="postcode-input"
+                    type="text"
+                    class="field-input"
+                    value={postcode}
+                    data-field="postcode"
+                    onfocus={handleInputFocus}
+                    onchange={handleInputChange}
+                    placeholder={postcodePlaceholder}
+                    maxlength="7"
+                    required
+                    aria-describedby="postcode-hint"
+                />
+                <div id="postcode-hint" class="field-hint">
+                    Nederlandse postcode (bijvoorbeeld: 3034 XP)
+                </div>
+            </div>
+            
+            <!-- House Number Field (Updated from Phone Number) -->
+            <div class="form-field">
+                <label for="huisnummer-input" class="field-label">
+                    {huisnummerLabel} *
+                </label>
+                <input 
+                    id="huisnummer-input"
+                    type="text"
+                    class="field-input"
+                    value={huisnummer}
+                    data-field="huisnummer"
+                    onfocus={handleInputFocus}
+                    onchange={handleInputChange}
+                    placeholder={houseNumberPlaceholder}
+                    maxlength="10"
+                    required
+                    aria-describedby="housenumber-hint"
+                />
+                <div id="housenumber-hint" class="field-hint">
+                    Huisnummer inclusief eventuele toevoeging (42, 123a, etc.)
+                </div>
+            </div>
+            
+        </div>
+        
+        <!-- Virtual Keyboard -->
+        <template if:true={showKeyboard}>
+            <div class="virtual-keyboard" role="dialog" aria-label="Virtual Keyboard">
+                
+                <!-- Keyboard Header -->
+                <div class="keyboard-header">
+                    <h2 class="keyboard-title">Virtueel toetsenbord</h2>
+                    <button 
+                        class="keyboard-close"
+                        onclick={closeKeyboard}
+                        aria-label="Close keyboard"
+                        title="Sluit toetsenbord">
+                        <lightning-icon 
+                            icon-name="utility:close"
+                            size="small">
+                        </lightning-icon>
+                    </button>
+                </div>
+                
+                <!-- Keyboard Display -->
+                <div class="keyboard-display">
+                    <input 
+                        type="text"
+                        class="keyboard-input"
+                        value={keyboardValue}
+                        readonly
+                        aria-label="Current input"
+                    />
+                </div>
+                
+                <!-- Keyboard Keys -->
+                <div class="keyboard-keys">
+                    
+                    <!-- Number Row (for dates and house numbers) -->
+                    <template if:true={showDateKeys}>
+                        <div class="keyboard-row">
+                            <template for:each={numberKeys} for:item="key">
+                                <button 
+                                    key={key}
+                                    class="keyboard-key"
+                                    data-key={key}
+                                    onclick={handleKeyPress}
+                                    aria-label={key}>
+                                    {key}
+                                </button>
+                            </template>
+                            <button 
+                                class="keyboard-key"
+                                data-key="-"
+                                onclick={handleKeyPress}
+                                aria-label="dash">
+                                -
+                            </button>
+                        </div>
+                    </template>
+                    
+                    <!-- House Number Keys (numbers and letters) -->
+                    <template if:true={showHouseNumberKeys}>
+                        <div class="keyboard-row">
+                            <template for:each={numberKeys} for:item="key">
+                                <button 
+                                    key={key}
+                                    class="keyboard-key"
+                                    data-key={key}
+                                    onclick={handleKeyPress}
+                                    aria-label={key}>
+                                    {key}
+                                </button>
+                            </template>
+                        </div>
+                    </template>
+                    
+                    <!-- First Letter Row -->
+                    <div class="keyboard-row">
+                        <template for:each={firstRow} for:item="key">
+                            <button 
+                                key={key}
+                                class="keyboard-key"
+                                data-key={key}
+                                onclick={handleKeyPress}
+                                aria-label={key}>
+                                {key}
+                            </button>
+                        </template>
+                    </div>
+                    
+                    <!-- Second Letter Row -->
+                    <div class="keyboard-row">
+                        <template for:each={secondRow} for:item="key">
+                            <button 
+                                key={key}
+                                class="keyboard-key"
+                                data-key={key}
+                                onclick={handleKeyPress}
+                                aria-label={key}>
+                                {key}
+                            </button>
+                        </template>
+                    </div>
+                    
+                    <!-- Third Letter Row with Shift and Backspace -->
+                    <div class="keyboard-row">
+                        <button 
+                            class="keyboard-key keyboard-shift"
+                            onclick={toggleShift}
+                            aria-label="Shift"
+                            aria-pressed={isShiftActive}>
+                            ⇧ Shift
+                        </button>
+                        <template for:each={thirdRow} for:item="key">
+                            <button 
+                                key={key}
+                                class="keyboard-key"
+                                data-key={key}
+                                onclick={handleKeyPress}
+                                aria-label={key}>
+                                {key}
+                            </button>
+                        </template>
+                        <button 
+                            class="keyboard-key keyboard-backspace"
+                            onclick={handleBackspace}
+                            aria-label="Backspace">
+                            ⌫
+                        </button>
+                    </div>
+                    
+                    <!-- Bottom Row with Space and Enter -->
+                    <div class="keyboard-row">
+                        <button 
+                            class="keyboard-key keyboard-space"
+                            onclick={handleSpace}
+                            aria-label={spaceText}>
+                            {spaceText}
+                        </button>
+                        <button 
+                            class="keyboard-key keyboard-enter"
+                            onclick={handleEnter}
+                            aria-label={enterText}>
+                            {enterText}
+                        </button>
+                    </div>
+                    
+                </div>
+            </div>
+        </template>
+        
+        <!-- Navigation Footer -->
+        <footer class="navigation-footer">
+            
+            <!-- Back Button -->
+            <button 
+                class="back-button"
+                onclick={handleBack}
+                aria-label={backText}
+                title={backText}>
+                <lightning-icon 
+                    icon-name="utility:chevronleft"
+                    size="small"
+                    class="back-icon">
+                </lightning-icon>
+                <span class="back-text">{backText}</span>
+            </button>
+            
+            <!-- Submit Button -->
+            <button 
+                class="submit-button"
+                onclick={handleSubmit}
+                disabled={isLoading}
+                aria-label={submitText}
+                title={submitText}>
+                <template if:true={isLoading}>
+                    <lightning-spinner 
+                        size="small"
+                        alternative-text="Processing...">
+                    </lightning-spinner>
+                </template>
+                <template if:false={isLoading}>
+                    {submitText}
+                </template>
+            </button>
+            
+        </footer>
+        
+    </div>
+</template>

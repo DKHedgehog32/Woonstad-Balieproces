@@ -1,0 +1,240 @@
+<template>
+    <!--
+    /**
+     * @description     Woonstad Rotterdam Case Check-in Component
+     *                  Enter first name after selecting an existing case
+     * 
+     * @author          Dennis van Musschenbroek
+     * @created         2025-01-27
+     * @modified        2025-01-27
+     * 
+     * @changelog       
+     * 2025-01-27       Dennis van Musschenbroek    Initial creation
+     *                                              - First name entry for existing case
+     *                                              - Virtual keyboard support
+     *                                              - Multi-language support
+     */
+    -->
+    <div class="woonstad-form-container">
+        <!-- Header with Logo and Language Display -->
+        <div class="header-bar">
+            <!-- Logo Container - Left Aligned -->
+            <div class="logo-wrapper">
+                <img src={logoUrl} 
+                     alt="Woonstad Rotterdam Logo" 
+                     class="woonstad-logo" />
+            </div>
+            
+            <!-- Language Display - Right Aligned -->
+            <div class="language-display">
+                <button class="language-button" 
+                        onclick={toggleLanguageMenu}
+                        aria-label="Select language">
+                    <span>{currentLanguageLabel}</span>
+                    <lightning-icon icon-name={languageIconName} 
+                                   alternative-text="Language menu"
+                                   size="x-small"
+                                   class="language-icon">
+                    </lightning-icon>
+                </button>
+                
+                <!-- Language Dropdown Menu -->
+                <template if:true={isLanguageMenuOpen}>
+                    <div class="language-menu" role="menu">
+                        <button class="language-option" 
+                                data-lang="nl"
+                                onclick={selectLanguage}
+                                role="menuitem">
+                            Nederlands
+                        </button>
+                        <button class="language-option" 
+                                data-lang="en"
+                                onclick={selectLanguage}
+                                role="menuitem">
+                            English
+                        </button>
+                        <button class="language-option" 
+                                data-lang="de"
+                                onclick={selectLanguage}
+                                role="menuitem">
+                            Deutsch
+                        </button>
+                        <button class="language-option" 
+                                data-lang="tr"
+                                onclick={selectLanguage}
+                                role="menuitem">
+                            Türkçe
+                        </button>
+                        <button class="language-option" 
+                                data-lang="ar"
+                                onclick={selectLanguage}
+                                role="menuitem">
+                            العربية
+                        </button>
+                        <button class="language-option" 
+                                data-lang="es"
+                                onclick={selectLanguage}
+                                role="menuitem">
+                            Español
+                        </button>
+                        <button class="language-option" 
+                                data-lang="it"
+                                onclick={selectLanguage}
+                                role="menuitem">
+                            Italiano
+                        </button>
+                        <button class="language-option" 
+                                data-lang="pl"
+                                onclick={selectLanguage}
+                                role="menuitem">
+                            Polski
+                        </button>
+                        <button class="language-option" 
+                                data-lang="uk"
+                                onclick={selectLanguage}
+                                role="menuitem">
+                            Українська
+                        </button>
+                    </div>
+                </template>
+            </div>
+        </div>
+
+        <!-- Form Title -->
+        <div class="form-title-container">
+            <h1 class="form-title">{formTitle}</h1>
+        </div>
+
+        <!-- Case Info Display -->
+        <template if:true={caseNumber}>
+            <div class="case-info-card">
+                <div class="case-info-header">
+                    <span class="case-label">{selectedCaseLabel}</span>
+                    <span class="case-number-display">{caseNumber}</span>
+                </div>
+                <template if:true={caseSubject}>
+                    <div class="case-subject-display">{caseSubject}</div>
+                </template>
+            </div>
+        </template>
+
+        <!-- Form Fields -->
+        <div class="form-fields">
+            <!-- Voornaam (First Name) -->
+            <div class="form-field">
+                <label for="voornaam" class="field-label">{voornaamLabel}</label>
+                <input type="text" 
+                       id="voornaam" 
+                       class="field-input"
+                       value={voornaam}
+                       data-field="voornaam"
+                       onfocus={handleInputFocus}
+                       onchange={handleInputChange}
+                       placeholder={voornaamPlaceholder} />
+                <div class="field-hint">{nameHintText}</div>
+            </div>
+        </div>
+
+        <!-- Virtual Keyboard -->
+        <template if:true={showKeyboard}>
+            <div class="virtual-keyboard">
+                <div class="keyboard-header">
+                    <span class="keyboard-title">{activeFieldLabel}</span>
+                    <button class="keyboard-close" onclick={closeKeyboard}>
+                        <lightning-icon icon-name="utility:close" 
+                                       size="small"
+                                       alternative-text="Close keyboard">
+                        </lightning-icon>
+                    </button>
+                </div>
+                <div class="keyboard-display">
+                    <input type="text" 
+                           class="keyboard-input"
+                           value={keyboardValue}
+                           readonly />
+                </div>
+                <div class="keyboard-keys">
+                    <!-- Number Row -->
+                    <div class="keyboard-row">
+                        <template for:each={numberKeys} for:item="key">
+                            <button key={key} 
+                                    class="keyboard-key"
+                                    data-key={key}
+                                    onclick={handleKeyPress}>
+                                {key}
+                            </button>
+                        </template>
+                    </div>
+                    <!-- First Letter Row -->
+                    <div class="keyboard-row">
+                        <template for:each={firstRow} for:item="key">
+                            <button key={key} 
+                                    class="keyboard-key"
+                                    data-key={key}
+                                    onclick={handleKeyPress}>
+                                {key}
+                            </button>
+                        </template>
+                    </div>
+                    <!-- Second Letter Row -->
+                    <div class="keyboard-row">
+                        <template for:each={secondRow} for:item="key">
+                            <button key={key} 
+                                    class="keyboard-key"
+                                    data-key={key}
+                                    onclick={handleKeyPress}>
+                                {key}
+                            </button>
+                        </template>
+                    </div>
+                    <!-- Third Letter Row -->
+                    <div class="keyboard-row">
+                        <button class="keyboard-key keyboard-shift" 
+                                onclick={toggleShift}>
+                            ⇧
+                        </button>
+                        <template for:each={thirdRow} for:item="key">
+                            <button key={key} 
+                                    class="keyboard-key"
+                                    data-key={key}
+                                    onclick={handleKeyPress}>
+                                {key}
+                            </button>
+                        </template>
+                        <button class="keyboard-key keyboard-backspace" 
+                                onclick={handleBackspace}>
+                            ←
+                        </button>
+                    </div>
+                    <!-- Space and Special Keys Row -->
+                    <div class="keyboard-row">
+                        <button class="keyboard-key keyboard-space" 
+                                onclick={handleSpace}>
+                            {spaceText}
+                        </button>
+                        <button class="keyboard-key keyboard-enter" 
+                                onclick={handleEnter}>
+                            {enterText}
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </template>
+
+        <!-- Navigation Buttons -->
+        <div class="navigation-footer">
+            <button class="back-button" onclick={handleBack}>
+                <lightning-icon icon-name="utility:back" 
+                               alternative-text="Back"
+                               size="x-small"
+                               class="back-icon">
+                </lightning-icon>
+                <span class="back-text">{backText}</span>
+            </button>
+            
+            <button class="submit-button" onclick={handleSubmit}>
+                <span class="submit-text">{submitText}</span>
+            </button>
+        </div>
+    </div>
+</template>

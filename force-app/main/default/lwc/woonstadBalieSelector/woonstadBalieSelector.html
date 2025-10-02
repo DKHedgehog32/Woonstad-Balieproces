@@ -1,0 +1,111 @@
+<!--
+    @description     Woonstad Rotterdam Balie Desk Selector HTML Template
+    @author          Dennis van Musschenbroek
+    @created         2025-01-28
+    @modified        2025-01-28
+    @changelog       2025-01-28 - Initial creation with Woonstad styling
+-->
+
+<template>
+    <div class="woonstad">
+        <div class="woonstad-balie-container">
+            
+            <!-- Header Section -->
+            <div class="woonstad-header-bar">
+                <div class="header-content">
+                    <h2 class="woonstad-header-title">{labels.title}</h2>
+                    <span class="header-subtitle">{labels.subtitle}</span>
+                </div>
+                <div class="header-actions">
+                    <template if:true={hasSelectedBalie}>
+                        <button class="reset-button" 
+                                onclick={handleManualReset}
+                                disabled={isLoading}>
+                            <lightning-icon icon-name="utility:refresh" 
+                                          size="x-small">
+                            </lightning-icon>
+                            {labels.reset}
+                        </button>
+                    </template>
+                </div>
+            </div>
+            
+            <!-- Current Selection Display -->
+            <template if:true={hasSelectedBalie}>
+                <div class="current-selection">
+                    <div class="selection-icon">
+                        <lightning-icon icon-name="standard:location" 
+                                       size="medium">
+                        </lightning-icon>
+                    </div>
+                    <div class="selection-info">
+                        <span class="selection-label">{labels.currentBalie}</span>
+                        <span class="selection-value">{selectedBalieLabel}</span>
+                    </div>
+                </div>
+            </template>
+            
+            <!-- Balie Selection Grid -->
+            <div class="balie-grid">
+                <template for:each={balieOptions} for:item="balie">
+                    <div key={balie.id} 
+                         class={balie.CardClass}
+                         onclick={handleBalieSelect}
+                         data-balie={balie.value}>
+                        
+                        <div class="balie-card-inner">
+                            <!-- Selected Indicator -->
+                            <template if:true={balie.isSelected}>
+                                <div class="selected-indicator">
+                                    <lightning-icon icon-name="utility:check" 
+                                                   size="small">
+                                    </lightning-icon>
+                                </div>
+                            </template>
+                            
+                            <!-- Balie Number -->
+                            <div class="balie-number">
+                                {balie.value}
+                            </div>
+                            
+                            <!-- Balie Label -->
+                            <div class="balie-label">
+                                {balie.label}
+                            </div>
+                            
+                            <!-- Status Indicator -->
+                            <div class="balie-status">
+                                <template if:true={balie.isSelected}>
+                                    <span class="status-active">Actief</span>
+                                </template>
+                                <template if:false={balie.isSelected}>
+                                    <span class="status-available">Beschikbaar</span>
+                                </template>
+                            </div>
+                        </div>
+                        
+                    </div>
+                </template>
+            </div>
+            
+            <!-- Auto-reset Information -->
+            <div class="reset-info">
+                <lightning-icon icon-name="utility:clock" 
+                               size="x-small"
+                               class="info-icon">
+                </lightning-icon>
+                <span class="info-text">{labels.autoReset}</span>
+                <span class="current-time">{currentTime}</span>
+            </div>
+            
+        </div>
+    </div>
+    
+    <!-- Loading Spinner -->
+    <template if:true={isLoading}>
+        <div class="loading-overlay">
+            <div class="loading-spinner"></div>
+        </div>
+    </template>
+    
+</template>

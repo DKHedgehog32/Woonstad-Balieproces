@@ -1,0 +1,479 @@
+/**
+ * @description     Woonstad Rotterdam Resident Portal CSS Styles
+ *                  Styling for service category selection screen
+ *                  Maintains consistency with welcome screen design
+ * 
+ * @author          Dennis van Musschenbroek
+ * @created         2025-01-27
+ * @modified        2025-01-27
+ * 
+ * @changelog       
+ * 2025-01-27       Dennis van Musschenbroek    Initial creation
+ *                                              - Service card styling
+ *                                              - Gradient background
+ *                                              - Responsive design
+ *                                              - Language menu styling
+ */
+
+/* =============================================
+   Portal and Background
+   ============================================= */
+.woonstad-portal-container {
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 2rem;
+    box-sizing: border-box;
+    overflow: hidden;
+    
+    /* Primary gradient background with Woonstad blue */
+    background: linear-gradient(
+        135deg,
+        #0061CD 0%,
+        #0051B0 50%,
+        #003C80 100%
+    );
+    
+    /* Add subtle radial gradient overlay for depth */
+    background-image: 
+        radial-gradient(
+            circle at 30% 20%, 
+            rgba(255, 255, 255, 0.1) 0%, 
+            transparent 50%
+        ),
+        radial-gradient(
+            circle at 70% 80%, 
+            rgba(255, 255, 255, 0.05) 0%, 
+            transparent 40%
+        ),
+        linear-gradient(
+            135deg,
+            #0061CD 0%,
+            #0051B0 50%,
+            #003C80 100%
+        );
+}
+
+/* Content wrapper for consistent alignment */
+.woonstad-portal-container > * {
+    width: 100%;
+    max-width: 700px;
+}
+
+/* Additional decorative gradient overlay */
+.woonstad-portal-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(
+        ellipse at top left,
+        rgba(133, 227, 249, 0.15) 0%,
+        transparent 40%
+    );
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* =============================================
+   Header Bar with Logo and Language
+   ============================================= */
+.header-bar {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 700px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2rem;
+    margin-bottom: 3rem;
+    animation: fadeInDown 0.8s ease-out;
+}
+
+.logo-wrapper {
+    display: flex;
+    align-items: center;
+}
+
+.woonstad-logo {
+    height: 100px;
+    width: auto;
+    display: block;
+}
+
+/* Language Display */
+.language-display {
+    position: relative;
+}
+
+.language-button {
+    background: transparent;
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    color: #ffffff;
+    padding: 0.5rem 1.5rem;
+    padding-right: 2.5rem;
+    border-radius: 24px;
+    font-family: 'Apercu Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 120px;
+}
+
+.language-button:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: #ffffff;
+}
+
+.language-icon {
+    position: absolute;
+    right: 1rem;
+    --slds-c-icon-color-foreground-default: #ffffff;
+}
+
+/* Language Dropdown Menu */
+.language-menu {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    right: 0;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    min-width: 150px;
+    max-height: 400px;
+    overflow-y: auto;
+    animation: slideDown 0.2s ease-out;
+    z-index: 100;
+}
+
+.language-menu::-webkit-scrollbar {
+    width: 6px;
+}
+
+.language-menu::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 0 12px 12px 0;
+}
+
+.language-menu::-webkit-scrollbar-thumb {
+    background: #0061CD;
+    border-radius: 3px;
+}
+
+.language-option {
+    display: block;
+    width: 100%;
+    padding: 0.75rem 1.5rem;
+    background: none;
+    border: none;
+    text-align: left;
+    font-family: 'Apercu Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #002244;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.language-option:hover {
+    background: #f0f8ff;
+}
+
+.language-option:not(:last-child) {
+    border-bottom: 1px solid #e0e8f6;
+}
+
+/* =============================================
+   Question Text
+   ============================================= */
+.question-text-container {
+    position: relative;
+    z-index: 2;
+    text-align: left;
+    margin-bottom: 3rem;
+    animation: fadeInUp 0.8s ease-out 0.2s both;
+    width: 100%;
+    max-width: 700px;
+}
+
+.question-title {
+    color: #ffffff;
+    font-family: 'Arboria', 'Apercu Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 48px;
+    line-height: 56px;
+    font-weight: 700;
+    margin: 0;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    letter-spacing: -0.02em;
+}
+
+/* =============================================
+   Service Category Cards
+   ============================================= */
+.service-cards {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 700px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    animation: fadeInUp 0.8s ease-out 0.4s both;
+    margin-bottom: 3rem;
+}
+
+.service-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 1.5rem 2rem;
+    background: #ffffff;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    text-decoration: none;
+    overflow: hidden;
+}
+
+.service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(0, 97, 205, 0.02) 100%
+    );
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.service-card:hover::before {
+    opacity: 1;
+}
+
+.service-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.service-card:active {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* =============================================
+   Card Content
+   ============================================= */
+.card-text {
+    font-family: 'Apercu Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: #002244;
+    text-align: left;
+    flex: 1;
+}
+
+.card-arrow {
+    --slds-c-icon-color-foreground-default: #0061CD;
+    margin-left: 1rem;
+    transition: transform 0.3s ease;
+}
+
+.service-card:hover .card-arrow {
+    transform: translateX(4px);
+}
+
+/* =============================================
+   Back Navigation
+   ============================================= */
+.navigation-footer {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 700px;
+    display: flex;
+    justify-content: flex-start;
+    margin-top: auto;
+    padding-top: 2rem;
+}
+
+.back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-family: 'Apercu Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 0.5rem 1rem;
+    margin-left: -0.5rem;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.back-button:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.back-icon {
+    --slds-c-icon-color-foreground-default: #ffffff;
+}
+
+.back-text {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* =============================================
+   Animations
+   ============================================= */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =============================================
+   Responsive Design
+   ============================================= */
+@media screen and (max-width: 768px) {
+    .woonstad-portal-container {
+        padding: 1.5rem;
+    }
+    
+    .header-bar {
+        margin-top: 1.5rem;
+        margin-bottom: 2.5rem;
+    }
+    
+    .woonstad-logo {
+        height: 70px;
+    }
+    
+    .question-text-container {
+        margin-bottom: 2.5rem;
+    }
+    
+    .question-title {
+        font-size: 36px;
+        line-height: 42px;
+    }
+    
+    .service-cards {
+        gap: 1rem;
+    }
+    
+    .service-card {
+        padding: 1.25rem 1.5rem;
+    }
+    
+    .card-text {
+        font-size: 1.1rem;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .header-bar {
+        margin-top: 1rem;
+        margin-bottom: 2rem;
+    }
+    
+    .woonstad-logo {
+        height: 60px;
+    }
+    
+    .question-title {
+        font-size: 28px;
+        line-height: 34px;
+    }
+    
+    .language-button {
+        padding: 0.4rem 1rem;
+        font-size: 0.9rem;
+    }
+    
+    .service-card {
+        padding: 1rem 1.25rem;
+    }
+    
+    .card-text {
+        font-size: 1rem;
+    }
+}
+
+/* =============================================
+   Focus States for Accessibility
+   ============================================= */
+.service-card:focus {
+    outline: 3px solid #85E3F9;
+    outline-offset: 2px;
+}
+
+.language-button:focus {
+    outline: 3px solid #ffffff;
+    outline-offset: 2px;
+}
+
+.back-button:focus {
+    outline: 3px solid #ffffff;
+    outline-offset: 2px;
+}
+
+/* =============================================
+   RTL Support for Arabic
+   ============================================= */
+.language-option[data-lang="ar"] {
+    direction: rtl;
+    text-align: right;
+}

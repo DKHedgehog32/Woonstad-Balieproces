@@ -1,0 +1,525 @@
+/**
+ * @description     Woonstad Rotterdam Welcome Screen CSS Styles
+ *                  Professional styling with gradient backgrounds, responsive cards,
+ *                  and smooth animations following Woonstad design system
+ * 
+ * @author          Dennis van Musschenbroek
+ * @created         2025-01-27
+ * @modified        2025-01-27
+ * 
+ * @changelog       
+ * 2025-01-27       Dennis van Musschenbroek    Initial creation
+ *                                              - Added gradient background with radial overlay
+ *                                              - Implemented responsive card design
+ *                                              - Added hover animations
+ *                                              - Applied Woonstad brand colors
+ *                                              - Added Arboria font 48/56 specification
+ *                                              - Using Arboria from WSRGlobalStyleCSS
+ * 2025-01-27       Dennis van Musschenbroek    Updated for 3-card layout
+ *                                              - Optimized navigation cards for 3 buttons
+ *                                              - Improved spacing and alignment
+ *                                              - Enhanced responsive design for fewer options
+ */
+
+/* =============================================
+   Container and Background
+   ============================================= */
+.woonstad-welcome-container {
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 2rem;
+    box-sizing: border-box;
+    overflow: hidden;
+    
+    /* Primary gradient background with Woonstad blue */
+    background: linear-gradient(
+        135deg,
+        #0061CD 0%,
+        #0051B0 50%,
+        #003C80 100%
+    );
+    
+    /* Add subtle radial gradient overlay for depth */
+    background-image: 
+        radial-gradient(
+            circle at 30% 20%, 
+            rgba(255, 255, 255, 0.1) 0%, 
+            transparent 50%
+        ),
+        radial-gradient(
+            circle at 70% 80%, 
+            rgba(255, 255, 255, 0.05) 0%, 
+            transparent 40%
+        ),
+        linear-gradient(
+            135deg,
+            #0061CD 0%,
+            #0051B0 50%,
+            #003C80 100%
+        );
+}
+
+/* Content wrapper for consistent left alignment */
+.woonstad-welcome-container > * {
+    width: 100%;
+    max-width: 700px;
+}
+
+/* Additional decorative gradient overlay */
+.woonstad-welcome-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(
+        ellipse at top left,
+        rgba(133, 227, 249, 0.15) 0%,
+        transparent 40%
+    );
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* =============================================
+   Header Bar with Logo and Language Toggle
+   ============================================= */
+.header-bar {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 700px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2rem;
+    margin-bottom: 3rem;
+    animation: fadeInDown 0.8s ease-out;
+}
+
+.logo-wrapper {
+    display: flex;
+    align-items: center;
+}
+
+.woonstad-logo {
+    height: 100px; /* Increased from 70px */
+    width: auto;
+    display: block;
+}
+
+/* Language Selector */
+.language-selector-wrapper {
+    position: relative;
+}
+
+.language-button {
+    background: transparent;
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    color: #ffffff;
+    padding: 0.5rem 1.5rem;
+    padding-right: 2.5rem;
+    border-radius: 24px;
+    font-family: 'Apercu Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 120px;
+}
+
+.language-button:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: #ffffff;
+}
+
+.language-icon {
+    position: absolute;
+    right: 1rem;
+    --slds-c-icon-color-foreground-default: #ffffff;
+}
+
+/* Language Dropdown Menu */
+.language-menu {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    right: 0;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    min-width: 150px;
+    max-height: 400px; /* Added max-height for 9 languages */
+    overflow-y: auto; /* Scrollable if needed */
+    animation: slideDown 0.2s ease-out;
+    z-index: 100;
+}
+
+/* Custom scrollbar for language menu */
+.language-menu::-webkit-scrollbar {
+    width: 6px;
+}
+
+.language-menu::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 0 12px 12px 0;
+}
+
+.language-menu::-webkit-scrollbar-thumb {
+    background: #0061CD;
+    border-radius: 3px;
+}
+
+.language-menu::-webkit-scrollbar-thumb:hover {
+    background: #004999;
+}
+
+.language-option {
+    display: block;
+    width: 100%;
+    padding: 0.75rem 1.5rem;
+    background: none;
+    border: none;
+    text-align: left;
+    font-family: 'Apercu Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #002244;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.language-option:hover {
+    background: #f0f8ff;
+}
+
+.language-option:not(:last-child) {
+    border-bottom: 1px solid #e0e8f6;
+}
+
+/* RTL support for Arabic */
+.language-option[data-lang="ar"] {
+    direction: rtl;
+    text-align: right;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =============================================
+   Welcome Text with Arboria Font 48/56
+   ============================================= */
+.welcome-text-container {
+    position: relative;
+    z-index: 2;
+    text-align: left;
+    margin-bottom: 3rem;
+    animation: fadeInUp 0.8s ease-out 0.2s both;
+    width: 100%;
+    max-width: 700px;
+}
+
+.welcome-title {
+    color: #ffffff;
+    /* Arboria font as defined in WSRGlobalStyleCSS, with Apercu Pro fallback */
+    font-family: 'Arboria', 'Apercu Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    font-size: 48px; /* Arboria 48px */
+    line-height: 56px; /* Arboria 56px line-height */
+    font-weight: 700;
+    margin: 0;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    letter-spacing: -0.02em; /* Slight negative letter-spacing for professional look */
+}
+
+/* Both lines have the same font weight and style */
+.greeting-line,
+.welcome-line {
+    font-weight: 700;
+    display: inline;
+}
+
+/* Ensure comma is part of the greeting */
+.greeting-line::after {
+    content: '';
+}
+
+/* =============================================
+   Navigation Cards Grid - Optimized for 3 Cards
+   ============================================= */
+.navigation-cards {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 700px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    animation: fadeInUp 0.8s ease-out 0.4s both;
+}
+
+/* =============================================
+   Navigation Card Buttons - Enhanced for 3-Card Layout
+   ============================================= */
+.nav-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 1.75rem 2rem; /* Slightly increased padding for better proportion */
+    background: #ffffff;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    text-decoration: none;
+    overflow: hidden;
+    min-height: 70px; /* Ensure consistent height */
+}
+
+/* Subtle gradient overlay on cards */
+.nav-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(0, 97, 205, 0.02) 100%
+    );
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.nav-card:hover::before {
+    opacity: 1;
+}
+
+.nav-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.nav-card:active {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Enhanced visual feedback for better UX with 3 cards */
+.nav-card:nth-child(1) {
+    animation-delay: 0.5s;
+}
+
+.nav-card:nth-child(2) {
+    animation-delay: 0.6s;
+}
+
+.nav-card:nth-child(3) {
+    animation-delay: 0.7s;
+}
+
+/* =============================================
+   Card Content
+   ============================================= */
+.card-text {
+    font-family: 'Apercu Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 1.3rem; /* Slightly larger for better readability with fewer cards */
+    font-weight: 500;
+    color: #002244;
+    text-align: left;
+    flex: 1;
+    line-height: 1.4; /* Improved line height */
+}
+
+.card-arrow {
+    --slds-c-icon-color-foreground-default: #0061CD;
+    margin-left: 1rem;
+    transition: transform 0.3s ease;
+    flex-shrink: 0; /* Prevent icon from shrinking */
+}
+
+.nav-card:hover .card-arrow {
+    transform: translateX(4px);
+}
+
+/* =============================================
+   Animations
+   ============================================= */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =============================================
+   Responsive Design - Optimized for 3 Cards
+   ============================================= */
+@media screen and (max-width: 768px) {
+    .woonstad-welcome-container {
+        padding: 1.5rem;
+    }
+    
+    .header-bar {
+        margin-top: 1.5rem;
+        margin-bottom: 2.5rem;
+    }
+    
+    .woonstad-logo {
+        height: 70px; /* Scaled down from 100px */
+    }
+    
+    .welcome-text-container {
+        margin-bottom: 2.5rem;
+    }
+    
+    .welcome-title {
+        font-size: 36px; /* Scaled from 48px */
+        line-height: 42px; /* Proportional to font-size */
+    }
+    
+    .navigation-cards {
+        gap: 1rem;
+    }
+    
+    .nav-card {
+        padding: 1.5rem 1.75rem; /* Adjusted for mobile */
+        min-height: 65px; /* Slightly smaller on mobile */
+    }
+    
+    .card-text {
+        font-size: 1.15rem; /* Adjusted for mobile readability */
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .header-bar {
+        margin-top: 1rem;
+        margin-bottom: 2rem;
+        flex-direction: column; /* Stack on very small screens if needed */
+        gap: 1rem;
+        align-items: center;
+    }
+    
+    .woonstad-logo {
+        height: 60px; /* Further scaled for mobile */
+    }
+    
+    .welcome-title {
+        font-size: 28px; /* Mobile size */
+        line-height: 34px; /* Proportional line-height */
+    }
+    
+    .language-button {
+        padding: 0.4rem 1rem;
+        font-size: 0.9rem;
+    }
+    
+    .nav-card {
+        padding: 1.25rem 1.5rem;
+        min-height: 60px;
+    }
+    
+    .card-text {
+        font-size: 1.05rem; /* Smaller for very small screens */
+    }
+}
+
+/* =============================================
+   Focus States for Accessibility
+   ============================================= */
+.nav-card:focus {
+    outline: 3px solid #85E3F9;
+    outline-offset: 2px;
+}
+
+.language-button:focus {
+    outline: 3px solid #ffffff;
+    outline-offset: 2px;
+}
+
+/* =============================================
+   High Contrast Mode Support
+   ============================================= */
+@media (prefers-contrast: high) {
+    .nav-card {
+        border: 2px solid #002244;
+    }
+    
+    .language-button {
+        border-width: 3px;
+    }
+}
+
+/* =============================================
+   Dark Mode Support (if needed)
+   ============================================= */
+@media (prefers-color-scheme: dark) {
+    /* Cards remain white for contrast in dark mode */
+    .nav-card {
+        background: #ffffff;
+    }
+}
+
+/* =============================================
+   Enhanced Visual Balance for 3-Card Layout
+   ============================================= */
+
+/* Optional: Add subtle spacing adjustments for visual balance */
+.navigation-cards .nav-card:first-child {
+    margin-top: 0.25rem; /* Slight offset for visual balance */
+}
+
+.navigation-cards .nav-card:last-child {
+    margin-bottom: 0.25rem; /* Ensure bottom spacing */
+}
+
+/* Ensure consistent card heights regardless of text length */
+.nav-card {
+    align-items: center; /* Center content vertically */
+}
+
+/* Better text wrapping for longer translations */
+.card-text {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    hyphens: auto;
+}

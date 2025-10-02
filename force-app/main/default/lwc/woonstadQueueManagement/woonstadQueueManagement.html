@@ -1,0 +1,395 @@
+<!--
+    @description     Woonstad Rotterdam Queue Management HTML Template
+    @author          Dennis van Musschenbroek
+    @created         2025-01-27
+    @modified        2025-01-27
+    @changelog       2025-01-27 - Initial creation with Woonstad branding
+-->
+
+<template>
+    <!-- Main Container with Woonstad styling -->
+    <div class="woonstad">
+        <div class="woonstad-queue-container">
+            
+            <!-- Header Section -->
+            <div class="woonstad-header-bar">
+                <h2 class="woonstad-header-title">{labels.queues}</h2>
+                <span class="queue-counter">{totalQueueText}</span>
+            </div>
+            
+            <!-- Queue Cards Grid -->
+            <div class="queue-grid">
+                <template if:true={hasQueues}>
+                    <template for:each={userQueues} for:item="queue">
+                        <div key={queue.Id} 
+                             class={queue.CardClass}
+                             onclick={handleQueueClick}
+                             data-queue-id={queue.Id}
+                             data-queue-name={queue.DisplayName}>
+                            
+                            <div class="queue-card-header">
+                                <h3 class="queue-name">{queue.DisplayName}</h3>
+                            </div>
+                            
+                            <div class="queue-card-body">
+                                <div class="case-count-display">
+                                    <span class="count-number">{queue.CaseCount}</span>
+                                    <span class="count-label">wachtende</span>
+                                </div>
+                                <template if:true={queue.AverageWaitDisplay}>
+                                    <div class="wait-time-display">
+                                        <lightning-icon icon-name="utility:clock" 
+                                                       size="x-small"
+                                                       class="wait-icon">
+                                        </lightning-icon>
+                                        <span class="wait-time-text">Gem. {queue.AverageWaitDisplay}</span>
+                                    </div>
+                                </template>
+                            </div>
+                            
+                            <div class="queue-card-footer">
+                                <lightning-icon icon-name="utility:chevronright" 
+                                               size="x-small"
+                                               class="queue-arrow">
+                                </lightning-icon>
+                            </div>
+                        </div>
+                    </template>
+                </template>
+                
+                <!-- Empty State -->
+                <template if:false={hasQueues}>
+                    <div class="empty-state">
+                        <lightning-icon icon-name="utility:inbox" 
+                                       size="large"
+                                       class="empty-icon">
+                        </lightning-icon>
+                        <p class="empty-message">{labels.noQueues}</p>
+                    </div>
+                </template>
+            </div>
+            
+        </div>
+    </div>
+    
+    <!-- Queue Cases Modal -->
+    <template if:true={showQueueModal}>
+        <div class="woonstad-backdrop" onclick={closeQueueModal}>
+            <div class="woonstad-modal" onclick={handleModalClick}>
+                <div class="woonstad-modal__container modal-large">
+                    
+                    <!-- Modal Header -->
+                    <div class="modal-header">
+                        <div class="modal-title-section">
+                            <h2>{selectedQueue.Name}</h2>
+                            <span class="case-count-badge">{caseCountText}</span>
+                        </div>
+                        <button class="modal-close-btn" onclick={closeQueueModal}>
+                            <lightning-icon icon-name="utility:close" size="small"></lightning-icon>
+                        </button>
+                    </div>
+                    
+                    <!-- Modal Content -->
+                    <div class="woonstad-modal__content">
+                        <template if:true={hasCases}>
+                            
+                            <!-- Improved Cases Table -->
+                            <div class="woonstad-table">
+                                <!-- Table Header -->
+                                <div class="woonstad-table-header">
+                                    <div class="woonstad-table-cell col-case-number">{labels.caseNumber}</div>
+                                    <div class="woonstad-table-cell col-contact">{labels.contact}</div>
+                                    <div class="woonstad-table-cell col-subject">{labels.subject}</div>
+                                    <div class="woonstad-table-cell col-status">{labels.status}</div>
+                                    <div class="woonstad-table-cell col-priority">{labels.priority}</div>
+                                    <div class="woonstad-table-cell col-age">{labels.age}</div>
+                                </div>
+                                
+                                <!-- Table Body -->
+                                <div class="woonstad-table-body">
+                                    <template for:each={queueCasesData} for:item="caseItem">
+                                        <div key={caseItem.Id} 
+                                             class="woonstad-table-row"
+                                             onclick={handleCaseClick}
+                                             data-case-id={caseItem.Id}>
+                                            
+                                            <div class="woonstad-table-cell col-case-number">
+                                                <span class="case-link">{caseItem.CaseNumber}</span>
+                                            </div>
+                                            
+                                            <div class="woonstad-table-cell col-contact">
+                                                {caseItem.ContactDisplay}
+                                            </div>
+                                            
+                                            <div class="woonstad-table-cell col-subject">
+                                                <span class="subject-text">{caseItem.Subject}</span>
+                                            </div>
+                                            
+                                            <div class="woonstad-table-cell col-status">
+                                                <span class={caseItem.StatusClass}>
+                                                    {caseItem.Status}
+                                                </span>
+                                            </div>
+                                            
+                                            <div class="woonstad-table-cell col-priority">
+                                                <span class={caseItem.PriorityClass}>
+                                                    {caseItem.Priority}
+                                                </span>
+                                            </div>
+                                            
+                                            <div class="woonstad-table-cell col-age">
+                                                {caseItem.Age}
+                                            </div>
+                                        </div>
+                                    </template>
+                                </div>
+                            </div>
+                            
+                        </template>
+                        
+                        <!-- Empty Cases State -->
+                        <template if:false={hasCases}>
+                            <div class="empty-state modal-empty">
+                                <lightning-icon icon-name="utility:clock" 
+                                               size="large"
+                                               class="empty-icon">
+                                </lightning-icon>
+                                <p class="empty-message">{labels.noCases}</p>
+                            </div>
+                        </template>
+                    </div>
+                    
+                    <!-- Modal Footer -->
+                    <div class="modal-footer">
+                        <button class="woonstad-cancel-button" onclick={closeQueueModal}>
+                            {labels.close}
+                        </button>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </template>
+    
+    <!-- Assignment Dialog with Dashboard -->
+    <template if:true={showAssignmentDialog}>
+        <div class="woonstad-backdrop assignment-backdrop" onclick={closeAssignmentDialog}>
+            <div class="woonstad-modal" onclick={handleModalClick}>
+                <div class="woonstad-modal__container modal-large-dashboard">
+                    
+                    <!-- Dialog Header -->
+                    <div class="modal-header">
+                        <div class="modal-title-section">
+                            <h2>{labels.caseAction}</h2>
+                            <span class="case-number-badge">{selectedCase.CaseNumber}</span>
+                        </div>
+                        <button class="modal-close-btn" onclick={closeAssignmentDialog}>
+                            <lightning-icon icon-name="utility:close" size="small"></lightning-icon>
+                        </button>
+                    </div>
+                    
+                    <!-- Dialog Content with Dashboard -->
+                    <div class="woonstad-modal__content dashboard-content">
+                        
+                        <!-- Case Summary -->
+                        <div class="case-summary-card">
+                            <h3>{selectedCase.Subject}</h3>
+                            <div class="case-details">
+                                <p><strong>Contact:</strong> {selectedCase.ContactDisplay}</p>
+                                <p><strong>Account:</strong> {selectedCase.AccountDisplay}</p>
+                                <div class="case-badges">
+                                    <span class={selectedCase.PriorityClass}>
+                                        {selectedCase.Priority}
+                                    </span>
+                                    <span class={selectedCase.StatusClass}>
+                                        {selectedCase.Status}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Notifications/Warnings -->
+                        <template if:true={hasNotifications}>
+                            <div class="notification-banner">
+                                <lightning-icon icon-name="utility:warning" 
+                                               size="small"
+                                               class="warning-icon">
+                                </lightning-icon>
+                                <div class="notification-content">
+                                    <h4>Belangrijke meldingen</h4>
+                                    <ul class="notification-list">
+                                        <template for:each={notifications} for:item="notification">
+                                            <li key={notification.id}>
+                                                <strong>{notification.type}:</strong> {notification.message}
+                                            </li>
+                                        </template>
+                                    </ul>
+                                </div>
+                            </div>
+                        </template>
+                        
+                        <!-- Dashboard Grid -->
+                        <div class="dashboard-grid">
+                            
+                            <!-- Recent Cases Section -->
+                            <div class="dashboard-card">
+                                <div class="card-header">
+                                    <lightning-icon icon-name="standard:case" 
+                                                   size="small"
+                                                   class="card-icon">
+                                    </lightning-icon>
+                                    <h4>Recente Cases (6 maanden)</h4>
+                                </div>
+                                <div class="card-content">
+                                    <div class="case-history-list">
+                                        <template for:each={caseHistory} for:item="historyCase">
+                                            <div key={historyCase.id} class="history-item">
+                                                <div class="history-date">{historyCase.date}</div>
+                                                <div class="history-details">
+                                                    <span class="history-number">{historyCase.caseNumber}</span>
+                                                    <span class="history-subject">{historyCase.subject}</span>
+                                                    <span class={historyCase.statusClass}>{historyCase.status}</span>
+                                                </div>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Contact Moments Section -->
+                            <div class="dashboard-card">
+                                <div class="card-header">
+                                    <lightning-icon icon-name="standard:contact" 
+                                                   size="small"
+                                                   class="card-icon">
+                                    </lightning-icon>
+                                    <h4>Contactmomenten</h4>
+                                </div>
+                                <div class="card-content">
+                                    <div class="contact-moments-list">
+                                        <template for:each={contactMoments} for:item="moment">
+                                            <div key={moment.id} class="moment-item">
+                                                <div class="moment-header">
+                                                    <span class="moment-date">{moment.date}</span>
+                                                    <span class="moment-type">{moment.type}</span>
+                                                </div>
+                                                <p class="moment-description">{moment.description}</p>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Housing Data Section -->
+                            <div class="dashboard-card">
+                                <div class="card-header">
+                                    <lightning-icon icon-name="standard:address" 
+                                                   size="small"
+                                                   class="card-icon">
+                                    </lightning-icon>
+                                    <h4>Woninggegevens</h4>
+                                </div>
+                                <div class="card-content">
+                                    <div class="housing-info">
+                                        <div class="info-row">
+                                            <span class="info-label">Adres:</span>
+                                            <span class="info-value">{housingData.address}</span>
+                                        </div>
+                                        <div class="info-row">
+                                            <span class="info-label">Type woning:</span>
+                                            <span class="info-value">{housingData.type}</span>
+                                        </div>
+                                        <div class="info-row">
+                                            <span class="info-label">Huurprijs:</span>
+                                            <span class="info-value">€ {housingData.rent}</span>
+                                        </div>
+                                        <div class="info-row">
+                                            <span class="info-label">Huurder sinds:</span>
+                                            <span class="info-value">{housingData.since}</span>
+                                        </div>
+                                        <div class="info-row">
+                                            <span class="info-label">Betalingsgedrag:</span>
+                                            <span class={housingData.paymentClass}>{housingData.paymentStatus}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Key Statistics -->
+                            <div class="dashboard-card">
+                                <div class="card-header">
+                                    <lightning-icon icon-name="standard:dashboard" 
+                                                   size="small"
+                                                   class="card-icon">
+                                    </lightning-icon>
+                                    <h4>Overzicht</h4>
+                                </div>
+                                <div class="card-content">
+                                    <div class="stats-grid">
+                                        <div class="stat-item">
+                                            <span class="stat-value">{stats.totalCases}</span>
+                                            <span class="stat-label">Totaal cases</span>
+                                        </div>
+                                        <div class="stat-item">
+                                            <span class="stat-value">{stats.openCases}</span>
+                                            <span class="stat-label">Open cases</span>
+                                        </div>
+                                        <div class="stat-item">
+                                            <span class="stat-value">{stats.avgResolution}</span>
+                                            <span class="stat-label">Gem. afhandeling</span>
+                                        </div>
+                                        <div class="stat-item">
+                                            <span class="stat-value">{stats.satisfaction}</span>
+                                            <span class="stat-label">Tevredenheid</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                        </div>
+                        
+                        <!-- Action Section -->
+                        <div class="action-section">
+                            <div class="action-question">
+                                <p>Deze case toewijzen aan uzelf?</p>
+                            </div>
+                            
+                            <div class="action-buttons single-action">
+                                <button class="woonstad-svg-button assign-button"
+                                        onclick={handleAssignToMe}
+                                        disabled={isSubmitting}>
+                                    <span class="button-text">
+                                        {labels.assignToMe}
+                                        <small>{labels.assignDescription}</small>
+                                    </span>
+                                    <div class="icon-wrapper">
+                                        <lightning-icon icon-name="utility:user" 
+                                                       size="x-small"
+                                                       class="arrow-icon">
+                                        </lightning-icon>
+                                    </div>
+                                </button>
+                                
+                                <button class="woonstad-cancel-button" 
+                                        onclick={closeAssignmentDialog}>
+                                    Annuleren
+                                </button>
+                            </div>
+                        </div>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </template>
+    
+    <!-- Loading Overlay -->
+    <template if:true={isLoading}>
+        <div class="loading-overlay">
+            <div class="loading-spinner"></div>
+            <p>{labels.loading}</p>
+        </div>
+    </template>
+    
+</template>

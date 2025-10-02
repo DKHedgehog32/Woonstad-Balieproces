@@ -1,0 +1,151 @@
+<template>
+    <!--
+    /**
+     * @description     Woonstad Rotterdam Case Selection Component
+     *                  Allows residents to choose between creating a new case
+     *                  or checking on an existing case
+     * 
+     * @author          Dennis van Musschenbroek
+     * @created         2025-01-27
+     * @modified        2025-01-27
+     * 
+     * @changelog       
+     * 2025-01-27       Dennis van Musschenbroek    Initial creation
+     *                                              - Added new/existing case selection
+     *                                              - Multi-language support (9 languages)
+     *                                              - Back navigation to service selection
+     *                                              - Consistent branding with other screens
+     */
+    -->
+    <div class="woonstad-case-container">
+        <!-- Header with Logo and Language Display -->
+        <div class="header-bar">
+            <!-- Logo Container - Left Aligned -->
+            <div class="logo-wrapper">
+                <img src={logoUrl} 
+                     alt="Woonstad Rotterdam Logo" 
+                     class="woonstad-logo" />
+            </div>
+            
+            <!-- Language Display - Right Aligned -->
+            <div class="language-display">
+                <button class="language-button" 
+                        onclick={toggleLanguageMenu}
+                        aria-label="Select language">
+                    <span>{currentLanguageLabel}</span>
+                    <lightning-icon icon-name={languageIconName} 
+                                   alternative-text="Language menu"
+                                   size="x-small"
+                                   class="language-icon">
+                    </lightning-icon>
+                </button>
+                
+                <!-- Language Dropdown Menu -->
+                <template if:true={isLanguageMenuOpen}>
+                    <div class="language-menu" role="menu">
+                        <button class="language-option" 
+                                data-lang="nl"
+                                onclick={selectLanguage}
+                                role="menuitem">
+                            Nederlands
+                        </button>
+                        <button class="language-option" 
+                                data-lang="en"
+                                onclick={selectLanguage}
+                                role="menuitem">
+                            English
+                        </button>
+                        <button class="language-option" 
+                                data-lang="de"
+                                onclick={selectLanguage}
+                                role="menuitem">
+                            Deutsch
+                        </button>
+                        <button class="language-option" 
+                                data-lang="tr"
+                                onclick={selectLanguage}
+                                role="menuitem">
+                            Türkçe
+                        </button>
+                        <button class="language-option" 
+                                data-lang="ar"
+                                onclick={selectLanguage}
+                                role="menuitem">
+                            العربية
+                        </button>
+                        <button class="language-option" 
+                                data-lang="es"
+                                onclick={selectLanguage}
+                                role="menuitem">
+                            Español
+                        </button>
+                        <button class="language-option" 
+                                data-lang="it"
+                                onclick={selectLanguage}
+                                role="menuitem">
+                            Italiano
+                        </button>
+                        <button class="language-option" 
+                                data-lang="pl"
+                                onclick={selectLanguage}
+                                role="menuitem">
+                            Polski
+                        </button>
+                        <button class="language-option" 
+                                data-lang="uk"
+                                onclick={selectLanguage}
+                                role="menuitem">
+                            Українська
+                        </button>
+                    </div>
+                </template>
+            </div>
+        </div>
+
+        <!-- Question Text -->
+        <div class="question-text-container">
+            <h1 class="question-title">{questionText}</h1>
+        </div>
+
+        <!-- Case Selection Cards -->
+        <div class="case-selection-cards">
+            <!-- New Case Card -->
+            <button class="case-card" 
+                    data-case-type="new"
+                    onclick={handleCaseSelection}
+                    aria-label={newCaseAriaLabel}>
+                <span class="card-text">{newCaseText}</span>
+                <lightning-icon icon-name="utility:forward" 
+                               alternative-text="Go"
+                               size="medium"
+                               class="card-arrow">
+                </lightning-icon>
+            </button>
+
+            <!-- Existing Case Card -->
+            <button class="case-card" 
+                    data-case-type="existing"
+                    onclick={handleCaseSelection}
+                    aria-label={existingCaseAriaLabel}>
+                <span class="card-text">{existingCaseText}</span>
+                <lightning-icon icon-name="utility:forward" 
+                               alternative-text="Go"
+                               size="medium"
+                               class="card-arrow">
+                </lightning-icon>
+            </button>
+        </div>
+
+        <!-- Back Navigation -->
+        <div class="navigation-footer">
+            <button class="back-button" onclick={handleBack}>
+                <lightning-icon icon-name="utility:back" 
+                               alternative-text="Back"
+                               size="x-small"
+                               class="back-icon">
+                </lightning-icon>
+                <span class="back-text">{backText}</span>
+            </button>
+        </div>
+    </div>
+</template>

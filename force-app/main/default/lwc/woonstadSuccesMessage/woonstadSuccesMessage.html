@@ -1,0 +1,127 @@
+<template>
+    <!--
+    /**
+     * @description     Woonstad Rotterdam Success Message Component
+     *                  Displays confirmation after successful registration
+     * 
+     * @author          Dennis van Musschenbroek
+     * @created         2025-01-27
+     * @modified        2025-01-27
+     * 
+     * @changelog       
+     * 2025-01-27       Dennis van Musschenbroek    Initial creation
+     *                                              - Success confirmation display
+     *                                              - Queue information
+     *                                              - Multi-language support
+     */
+    -->
+    <div class="woonstad-success-container">
+        <div class="success-wrapper">
+            <!-- Blue Header Section with Logo -->
+            <div class="success-header">
+                <div class="logo-container">
+                    <img src={logoUrl} 
+                         alt="Woonstad Rotterdam" 
+                         class="woonstad-logo-white" />
+                </div>
+                
+                <h1 class="thank-you-title">{thankYouText}</h1>
+            </div>
+
+            <!-- White Content Section -->
+            <div class="success-content">
+                <!-- Name Display Box -->
+                <div class="name-display-box">
+                    <div class="name-label">{yourNameLabel}</div>
+                    <div class="wait-time">{waitTimeText}</div>
+                </div>
+
+                <!-- Main Message -->
+                <div class="main-message">
+                    <p class="sit-comfortably">{sitComfortablyText}</p>
+                </div>
+
+                <!-- Tip Section -->
+                <div class="tip-section">
+                    <p class="tip-text">{tipText}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Optional Language Selector (Hidden by default) -->
+        <template if:true={showLanguageSelector}>
+            <div class="language-selector-bottom">
+                <button class="language-button-bottom" 
+                        onclick={toggleLanguageMenu}
+                        aria-label="Select language">
+                    <span>{currentLanguageLabel}</span>
+                    <lightning-icon icon-name={languageIconName} 
+                                   alternative-text="Language menu"
+                                   size="x-small"
+                                   class="language-icon">
+                    </lightning-icon>
+                </button>
+                
+                <!-- Language Dropdown Menu -->
+                <template if:true={isLanguageMenuOpen}>
+                    <div class="language-menu-bottom" role="menu">
+                        <button class="language-option" 
+                                data-lang="nl"
+                                onclick={selectLanguage}
+                                role="menuitem">
+                            Nederlands
+                        </button>
+                        <button class="language-option" 
+                                data-lang="en"
+                                onclick={selectLanguage}
+                                role="menuitem">
+                            English
+                        </button>
+                        <button class="language-option" 
+                                data-lang="de"
+                                onclick={selectLanguage}
+                                role="menuitem">
+                            Deutsch
+                        </button>
+                        <button class="language-option" 
+                                data-lang="tr"
+                                onclick={selectLanguage}
+                                role="menuitem">
+                            Türkçe
+                        </button>
+                        <button class="language-option" 
+                                data-lang="ar"
+                                onclick={selectLanguage}
+                                role="menuitem">
+                            العربية
+                        </button>
+                        <button class="language-option" 
+                                data-lang="es"
+                                onclick={selectLanguage}
+                                role="menuitem">
+                            Español
+                        </button>
+                        <button class="language-option" 
+                                data-lang="it"
+                                onclick={selectLanguage}
+                                role="menuitem">
+                            Italiano
+                        </button>
+                        <button class="language-option" 
+                                data-lang="pl"
+                                onclick={selectLanguage}
+                                role="menuitem">
+                            Polski
+                        </button>
+                        <button class="language-option" 
+                                data-lang="uk"
+                                onclick={selectLanguage}
+                                role="menuitem">
+                            Українська
+                        </button>
+                    </div>
+                </template>
+            </div>
+        </template>
+    </div>
+</template>

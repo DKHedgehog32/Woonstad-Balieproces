@@ -1,0 +1,162 @@
+<!--
+/**
+ * @description     Woonstad Rotterdam Welcome Screen Component
+ *                  Professional landing page with role-based navigation options
+ *                  for residents, home seekers, and visitors (contractor option removed)
+ * 
+ * @author          Dennis van Musschenbroek
+ * @created         2025-01-27
+ * @modified        2025-01-27
+ * 
+ * @changelog       
+ * 2025-01-27       Dennis van Musschenbroek    Initial creation
+ *                                              - Added gradient background with radial effect
+ *                                              - Implemented responsive button cards
+ *                                              - Added multi-language support (9 languages)
+ *                                              - Integrated Woonstad branding
+ *                                              - Added time-based greeting with comma
+ *                                              - Logo and language toggle on same line
+ * 2025-01-27       Dennis van Musschenbroek    Updated navigation options
+ *                                              - Removed contractor navigation card
+ *                                              - Simplified role navigation to 3 options
+ *                                              - Updated homeseeker and visitor navigation
+ */
+-->
+<template>
+    <div class="woonstad-welcome-container">
+        <!-- Header with Logo and Language Toggle -->
+        <div class="header-bar">
+            <!-- Logo Container - Left Aligned -->
+            <div class="logo-wrapper">
+                <img src={logoUrl} 
+                     alt="Woonstad Rotterdam Logo" 
+                     class="woonstad-logo" />
+            </div>
+            
+            <!-- Language Selector - Right Aligned -->
+            <div class="language-selector-wrapper">
+                <button class="language-button" 
+                        onclick={toggleLanguageMenu}
+                        aria-label="Select language"
+                        aria-expanded={isLanguageMenuOpen}>
+                    <span>{languageLabel}</span>
+                    <lightning-icon icon-name={languageIconName} 
+                                   alternative-text="Language menu"
+                                   size="x-small"
+                                   class="language-icon">
+                    </lightning-icon>
+                </button>
+                
+                <!-- Language Dropdown Menu -->
+                <template if:true={isLanguageMenuOpen}>
+                    <div class="language-menu" role="menu">
+                        <button class="language-option" 
+                                data-lang="nl"
+                                onclick={selectLanguage}
+                                role="menuitem">
+                            Nederlands
+                        </button>
+                        <button class="language-option" 
+                                data-lang="en"
+                                onclick={selectLanguage}
+                                role="menuitem">
+                            English
+                        </button>
+                        <button class="language-option" 
+                                data-lang="de"
+                                onclick={selectLanguage}
+                                role="menuitem">
+                            Deutsch
+                        </button>
+                        <button class="language-option" 
+                                data-lang="tr"
+                                onclick={selectLanguage}
+                                role="menuitem">
+                            Türkçe
+                        </button>
+                        <button class="language-option" 
+                                data-lang="ar"
+                                onclick={selectLanguage}
+                                role="menuitem">
+                            العربية
+                        </button>
+                        <button class="language-option" 
+                                data-lang="es"
+                                onclick={selectLanguage}
+                                role="menuitem">
+                            Español
+                        </button>
+                        <button class="language-option" 
+                                data-lang="it"
+                                onclick={selectLanguage}
+                                role="menuitem">
+                            Italiano
+                        </button>
+                        <button class="language-option" 
+                                data-lang="pl"
+                                onclick={selectLanguage}
+                                role="menuitem">
+                            Polski
+                        </button>
+                        <button class="language-option" 
+                                data-lang="uk"
+                                onclick={selectLanguage}
+                                role="menuitem">
+                            Українська
+                        </button>
+                    </div>
+                </template>
+            </div>
+        </div>
+
+        <!-- Welcome Text with Time-based Greeting -->
+        <div class="welcome-text-container">
+            <h1 class="welcome-title">
+                <span class="greeting-line">{timeBasedGreeting},</span><br/>
+                <span class="welcome-line">{welcomeText}</span>
+            </h1>
+        </div>
+
+        <!-- Navigation Cards - Contractor Removed -->
+        <div class="navigation-cards">
+            <!-- Resident Card -->
+            <button class="nav-card" 
+                    data-role="resident"
+                    onclick={handleNavigation}
+                    aria-label={residentAriaLabel}>
+                <span class="card-text">{residentText}</span>
+                <lightning-icon icon-name="utility:forward" 
+                               alternative-text="Go"
+                               size="medium"
+                               class="card-arrow">
+                </lightning-icon>
+            </button>
+
+            <!-- Home Seeker Card - Updated to navigate to /gegevens-invullen -->
+            <button class="nav-card" 
+                    data-role="homeseeker"
+                    onclick={handleNavigation}
+                    aria-label={homeseekerAriaLabel}>
+                <span class="card-text">{homeseekerText}</span>
+                <lightning-icon icon-name="utility:forward" 
+                               alternative-text="Go"
+                               size="medium"
+                               class="card-arrow">
+                </lightning-icon>
+            </button>
+
+            <!-- Visitor Card - Updated to navigate to /gegevens-invullen -->
+            <button class="nav-card" 
+                    data-role="visitor"
+                    onclick={handleNavigation}
+                    aria-label={visitorAriaLabel}>
+                <span class="card-text">{visitorText}</span>
+                <lightning-icon icon-name="utility:forward" 
+                               alternative-text="Go"
+                               size="medium"
+                               class="card-arrow">
+                </lightning-icon>
+            </button>
+        </div>
+    </div>
+</template>

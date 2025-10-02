@@ -1,0 +1,177 @@
+<!--
+/**
+ * @description     Woonstad Rotterdam Resident Portal Component
+ *                  Service selection screen for residents with categories like
+ *                  Repairs, Payments, Complaints, and Information
+ * 
+ * @author          Dennis van Musschenbroek
+ * @created         2025-01-27
+ * @modified        2025-01-27
+ * 
+ * @changelog       
+ * 2025-01-27       Dennis van Musschenbroek    Initial creation
+ *                                              - Added service category cards
+ *                                              - Multi-language support (9 languages)
+ *                                              - Back navigation to welcome screen
+ *                                              - Consistent branding with welcome screen
+ */
+-->
+<template>
+    <div class="woonstad-portal-container">
+        <!-- Header with Logo and Language Display -->
+        <div class="header-bar">
+            <!-- Logo Container - Left Aligned -->
+            <div class="logo-wrapper">
+                <img src={logoUrl} 
+                     alt="Woonstad Rotterdam Logo" 
+                     class="woonstad-logo" />
+            </div>
+            
+            <!-- Language Display - Right Aligned -->
+            <div class="language-display">
+                <button class="language-button" 
+                        onclick={toggleLanguageMenu}
+                        aria-label="Select language">
+                    <span>{currentLanguageLabel}</span>
+                    <lightning-icon icon-name={languageIconName} 
+                                   alternative-text="Language menu"
+                                   size="x-small"
+                                   class="language-icon">
+                    </lightning-icon>
+                </button>
+                
+                <!-- Language Dropdown Menu -->
+                <template if:true={isLanguageMenuOpen}>
+                    <div class="language-menu" role="menu">
+                        <button class="language-option" 
+                                data-lang="nl"
+                                onclick={selectLanguage}
+                                role="menuitem">
+                            Nederlands
+                        </button>
+                        <button class="language-option" 
+                                data-lang="en"
+                                onclick={selectLanguage}
+                                role="menuitem">
+                            English
+                        </button>
+                        <button class="language-option" 
+                                data-lang="de"
+                                onclick={selectLanguage}
+                                role="menuitem">
+                            Deutsch
+                        </button>
+                        <button class="language-option" 
+                                data-lang="tr"
+                                onclick={selectLanguage}
+                                role="menuitem">
+                            Türkçe
+                        </button>
+                        <button class="language-option" 
+                                data-lang="ar"
+                                onclick={selectLanguage}
+                                role="menuitem">
+                            العربية
+                        </button>
+                        <button class="language-option" 
+                                data-lang="es"
+                                onclick={selectLanguage}
+                                role="menuitem">
+                            Español
+                        </button>
+                        <button class="language-option" 
+                                data-lang="it"
+                                onclick={selectLanguage}
+                                role="menuitem">
+                            Italiano
+                        </button>
+                        <button class="language-option" 
+                                data-lang="pl"
+                                onclick={selectLanguage}
+                                role="menuitem">
+                            Polski
+                        </button>
+                        <button class="language-option" 
+                                data-lang="uk"
+                                onclick={selectLanguage}
+                                role="menuitem">
+                            Українська
+                        </button>
+                    </div>
+                </template>
+            </div>
+        </div>
+
+        <!-- Question Text -->
+        <div class="question-text-container">
+            <h1 class="question-title">{questionText}</h1>
+        </div>
+
+        <!-- Service Category Cards -->
+        <div class="service-cards">
+            <!-- Repairs & Maintenance Card -->
+            <button class="service-card" 
+                    data-service="repairs"
+                    onclick={handleServiceSelection}
+                    aria-label={repairsAriaLabel}>
+                <span class="card-text">{repairsText}</span>
+                <lightning-icon icon-name="utility:forward" 
+                               alternative-text="Go"
+                               size="medium"
+                               class="card-arrow">
+                </lightning-icon>
+            </button>
+
+            <!-- Payments & Money Card -->
+            <button class="service-card" 
+                    data-service="payments"
+                    onclick={handleServiceSelection}
+                    aria-label={paymentsAriaLabel}>
+                <span class="card-text">{paymentsText}</span>
+                <lightning-icon icon-name="utility:forward" 
+                               alternative-text="Go"
+                               size="medium"
+                               class="card-arrow">
+                </lightning-icon>
+            </button>
+
+            <!-- Complaint or Nuisance Card -->
+            <button class="service-card" 
+                    data-service="complaints"
+                    onclick={handleServiceSelection}
+                    aria-label={complaintsAriaLabel}>
+                <span class="card-text">{complaintsText}</span>
+                <lightning-icon icon-name="utility:forward" 
+                               alternative-text="Go"
+                               size="medium"
+                               class="card-arrow">
+                </lightning-icon>
+            </button>
+
+            <!-- Information & Rules Card -->
+            <button class="service-card" 
+                    data-service="information"
+                    onclick={handleServiceSelection}
+                    aria-label={informationAriaLabel}>
+                <span class="card-text">{informationText}</span>
+                <lightning-icon icon-name="utility:forward" 
+                               alternative-text="Go"
+                               size="medium"
+                               class="card-arrow">
+                </lightning-icon>
+            </button>
+        </div>
+
+        <!-- Back Navigation -->
+        <div class="navigation-footer">
+            <button class="back-button" onclick={handleBack}>
+                <lightning-icon icon-name="utility:back" 
+                               alternative-text="Back"
+                               size="x-small"
+                               class="back-icon">
+                </lightning-icon>
+                <span class="back-text">{backText}</span>
+            </button>
+        </div>
+    </div>
+</template>

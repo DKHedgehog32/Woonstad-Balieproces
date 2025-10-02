@@ -1,0 +1,160 @@
+<template>
+    <!--
+    /**
+     * @description     Woonstad Rotterdam Queue Display Component - COMPLETE HTML
+     *                  Shows real-time queue status for visitors with bell sound
+     * 
+     * @author          Dennis van Musschenbroek
+     * @created         2025-01-27
+     * @modified        2025-01-28
+     * 
+     * @changelog       
+     * 2025-01-27       Dennis van Musschenbroek    Initial creation
+     *                                              - Queue display with auto-refresh
+     *                                              - Shows visitors in order
+     *                                              - Blue gradient background
+     * 2025-01-28       Dennis van Musschenbroek    Added audio status indicator
+     *                                              - Bell sound enable prompt
+     */
+    -->
+    <div class="woonstad-queue-container">
+        <!-- Header with Logo and Date/Time -->
+        <div class="queue-header">
+            <div class="logo-section">
+                <img src={logoUrl} 
+                     alt="Woonstad Rotterdam" 
+                     class="woonstad-logo" />
+            </div>
+            
+            <div class="datetime-section">
+                <span class="current-date">{currentDate}</span>
+                <span class="separator">|</span>
+                <span class="current-time">{currentTime}</span>
+            </div>
+        </div>
+
+        <!-- ADDED: Audio Status Indicator -->
+        <div class="audio-status-container">
+            <template if:false={audioEnabled}>
+                <div class="audio-enable-prompt" onclick={handleAudioEnable}>
+                    <lightning-icon icon-name="utility:volume_off" 
+                                  size="small"
+                                  class="audio-icon-disabled">
+                    </lightning-icon>
+                    <span class="audio-message">Klik hier om geluid in te schakelen voor oproepen</span>
+                </div>
+            </template>
+            
+            <template if:true={audioEnabled}>
+                <div class="audio-enabled-indicator">
+                    <lightning-icon icon-name="utility:volume_high" 
+                                  size="small"
+                                  class="audio-icon-enabled">
+                    </lightning-icon>
+                    <span class="audio-message">Geluid ingeschakeld</span>
+                </div>
+            </template>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="queue-content">
+            <!-- Left Column - Queue List (Small) -->
+            <div class="queue-list-container">
+                <div class="queue-list">
+                    <template if:true={hasQueueItems}>
+                        <template for:each={queueItems} for:item="item">
+                            <div key={item.id} class={item.cardClass}>
+                                <div class="queue-item-content">
+                                    <div class="name-section">
+                                        <span class="name-label">{nameLabel}</span>
+                                        <span class="visitor-name">{item.visitorName}</span>
+                                    </div>
+                                    <template if:true={item.hasCounter}>
+                                        <div class="counter-section">
+                                            <span class="counter-label">{counterLabel}</span>
+                                            <span class="counter-number">{item.counterNumber}</span>
+                                        </div>
+                                    </template>
+                                </div>
+                            </div>
+                        </template>
+                    </template>
+                    
+                    <!-- Empty State -->
+                    <template if:false={hasQueueItems}>
+                        <div class="empty-state">
+                            <lightning-icon icon-name="utility:clock" 
+                                           size="small"
+                                           class="empty-icon">
+                            </lightning-icon>
+                            <p class="empty-message">{emptyMessage}</p>
+                        </div>
+                    </template>
+                </div>
+            </div>
+
+            <!-- Right Column - Media Player (Large) -->
+            <div class="media-player-container">
+                <div class="media-player-content">
+                    <!-- Media Carousel Area -->
+                    <div class="media-player-area">
+                        <template if:true={hasMediaItems}>
+                            <div class="carousel-container">
+                                <!-- Current Media Item -->
+                                <template for:each={currentMediaItem} for:item="media">
+                                    <div key={media.id} class="media-slide active">
+                                        <div class="media-image-container">
+                                            <img src={media.imageUrl} 
+                                                 alt={media.title}
+                                                 class="media-image" />
+                                        </div>
+                                        <div class="media-title-container">
+                                            <h2 class="media-item-title">{media.title}</h2>
+                                        </div>
+                                    </div>
+                                </template>
+                                
+                                <!-- Carousel Indicators -->
+                                <div class="carousel-indicators">
+                                    <template for:each={mediaItems} for:item="indicator">
+                                        <span key={indicator.id} 
+                                              class={indicator.indicatorClass}
+                                              data-index={indicator.index}
+                                              onclick={handleIndicatorClick}>
+                                        </span>
+                                    </template>
+                                </div>
+                            </div>
+                        </template>
+                        
+                        <template if:false={hasMediaItems}>
+                            <div class="media-placeholder">
+                                <lightning-icon icon-name="utility:image" 
+                                               size="large"
+                                               class="media-icon">
+                                </lightning-icon>
+                                <p class="media-placeholder-text">No media content available</p>
+                            </div>
+                        </template>
+                    </div>
+                    
+                    <!-- Media Player Label at Bottom -->
+                    <div class="media-player-footer">
+                        <span class="media-title">{footerTitle}</span>
+                        <span class="media-subtitle">{footerSubtitle}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Auto-refresh indicator -->
+        <template if:true={showRefreshIndicator}>
+            <div class="refresh-indicator">
+                <lightning-spinner alternative-text="Refreshing" 
+                                  size="small" 
+                                  variant="inverse">
+                </lightning-spinner>
+            </div>
+        </template>
+    </div>
+</template>

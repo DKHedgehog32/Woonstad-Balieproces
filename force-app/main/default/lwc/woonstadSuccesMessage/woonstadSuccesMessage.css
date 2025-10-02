@@ -1,0 +1,352 @@
+/**
+ * @description     Woonstad Rotterdam Success Message CSS Styles
+ *                  Styling for success confirmation display
+ *                  Matches the provided design mockup
+ * 
+ * @author          Dennis van Musschenbroek
+ * @created         2025-01-27
+ * @modified        2025-01-27
+ * 
+ * @changelog       
+ * 2025-01-27       Dennis van Musschenbroek    Initial creation
+ *                                              - Blue header with white text
+ *                                              - Green highlight box for name
+ *                                              - Clean minimal design
+ */
+
+/* =============================================
+   Container
+   ============================================= */
+.woonstad-success-container {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Apercu Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    
+    /* Full blue gradient background like other components */
+    background: linear-gradient(
+        135deg,
+        #0061CD 0%,
+        #0051B0 50%,
+        #003C80 100%
+    );
+    
+    /* Add subtle radial gradient overlay for depth */
+    background-image: 
+        radial-gradient(
+            circle at 30% 20%, 
+            rgba(255, 255, 255, 0.1) 0%, 
+            transparent 50%
+        ),
+        radial-gradient(
+            circle at 70% 80%, 
+            rgba(255, 255, 255, 0.05) 0%, 
+            transparent 40%
+        ),
+        linear-gradient(
+            135deg,
+            #0061CD 0%,
+            #0051B0 50%,
+            #003C80 100%
+        );
+}
+
+/* =============================================
+   Content Wrapper
+   ============================================= */
+.success-wrapper {
+    width: 100%;
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 0 2rem;
+}
+
+/* =============================================
+   Blue Header Section
+   ============================================= */
+.success-header {
+    background: transparent; /* Remove separate background since whole page is blue */
+    padding: 3rem 0 2rem;
+    text-align: left;
+    position: relative;
+}
+
+.logo-container {
+    margin-bottom: 3rem;
+}
+
+.woonstad-logo-white {
+    height: 80px;
+    width: auto;
+    filter: brightness(0) invert(1); /* Makes logo white */
+}
+
+.thank-you-title {
+    color: #ffffff;
+    font-family: 'Arboria', 'Apercu Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 72px;
+    font-weight: 700;
+    margin: 0;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* =============================================
+   White Content Section
+   ============================================= */
+.success-content {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 16px;
+    padding: 3rem;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+/* =============================================
+   Name Display Box (Green Highlight)
+   ============================================= */
+.name-display-box {
+    background: #E8F5E9;
+    border-radius: 12px;
+    padding: 2rem;
+    margin-bottom: 3rem;
+    border-left: 4px solid #4CAF50;
+}
+
+.name-label {
+    font-size: 28px;
+    font-weight: 600;
+    color: #1B5E20;
+    margin-bottom: 0.75rem;
+    font-family: 'Apercu Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.wait-time {
+    font-size: 18px;
+    color: #2E7D32;
+    font-weight: 500;
+    font-family: 'Apercu Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* =============================================
+   Main Message
+   ============================================= */
+.main-message {
+    margin-bottom: 3rem;
+}
+
+.sit-comfortably {
+    font-size: 24px;
+    line-height: 1.5;
+    color: #002244;
+    font-weight: 400;
+    margin: 0;
+    font-family: 'Apercu Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* =============================================
+   Tip Section
+   ============================================= */
+.tip-section {
+    padding-top: 2rem;
+    border-top: 1px solid #E0E0E0;
+}
+
+.tip-text {
+    font-size: 20px;
+    line-height: 1.5;
+    color: #002244;
+    font-weight: 400;
+    margin: 0;
+    font-family: 'Apercu Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.tip-text::before {
+    content: '💡 ';
+    margin-right: 0.5rem;
+}
+
+/* =============================================
+   Action Section
+   ============================================= */
+.action-section {
+    margin-top: 2rem;
+    text-align: center;
+}
+
+.start-over-button {
+    background: #0061CD;
+    color: #ffffff;
+    border: none;
+    border-radius: 40px;
+    padding: 0.875rem 2rem;
+    font-family: 'Apercu Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 97, 205, 0.3);
+}
+
+.start-over-button:hover {
+    background: #004999;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 97, 205, 0.4);
+}
+
+/* =============================================
+   Language Selector (Optional - Hidden by default)
+   ============================================= */
+.language-selector-bottom {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 100;
+}
+
+.language-button-bottom {
+    background: #ffffff;
+    border: 2px solid #E0E0E0;
+    color: #002244;
+    padding: 0.75rem 1.5rem;
+    padding-right: 2.5rem;
+    border-radius: 24px;
+    font-family: 'Apercu Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.language-button-bottom:hover {
+    background: #f5f5f5;
+    border-color: #0061CD;
+}
+
+.language-icon {
+    position: absolute;
+    right: 1rem;
+    --slds-c-icon-color-foreground-default: #002244;
+}
+
+.language-menu-bottom {
+    position: absolute;
+    bottom: calc(100% + 0.5rem);
+    right: 0;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    min-width: 150px;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.language-option {
+    display: block;
+    width: 100%;
+    padding: 0.75rem 1.5rem;
+    background: none;
+    border: none;
+    text-align: left;
+    font-family: 'Apercu Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #002244;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.language-option:hover {
+    background: #f0f8ff;
+}
+
+/* =============================================
+   Responsive Design
+   ============================================= */
+@media screen and (max-width: 768px) {
+    .success-header {
+        padding: 2rem 1.5rem 3rem;
+    }
+    
+    .thank-you-title {
+        font-size: 48px;
+    }
+    
+    .success-content {
+        padding: 2rem 1.5rem 3rem;
+    }
+    
+    .name-label {
+        font-size: 24px;
+    }
+    
+    .wait-time {
+        font-size: 16px;
+    }
+    
+    .sit-comfortably {
+        font-size: 20px;
+    }
+    
+    .tip-text {
+        font-size: 18px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .woonstad-logo-white {
+        height: 50px;
+    }
+    
+    .thank-you-title {
+        font-size: 36px;
+    }
+    
+    .name-label {
+        font-size: 20px;
+    }
+    
+    .sit-comfortably {
+        font-size: 18px;
+    }
+    
+    .tip-text {
+        font-size: 16px;
+    }
+}
+
+/* =============================================
+   Animations
+   ============================================= */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.success-header {
+    animation: fadeIn 0.6s ease-out;
+}
+
+.name-display-box {
+    animation: fadeIn 0.8s ease-out 0.2s both;
+}
+
+.main-message {
+    animation: fadeIn 0.8s ease-out 0.4s both;
+}
+
+.tip-section {
+    animation: fadeIn 0.8s ease-out 0.6s both;
+}
