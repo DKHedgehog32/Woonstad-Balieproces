@@ -4763,7 +4763,7 @@
         "CustomField__User.Set_Balie_number__c": {
             "memberType": "CustomField",
             "serverRevisionCounter": 112681,
-            "lastRetrievedFromServer": null,
+            "lastRetrievedFromServer": 112681,
             "isNameObsolete": false
         },
         "Layout__User-User Layout": {
